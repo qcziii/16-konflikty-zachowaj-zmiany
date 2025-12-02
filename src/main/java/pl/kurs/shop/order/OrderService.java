@@ -12,6 +12,8 @@ import java.math.BigDecimal;
 @Service
 public class OrderService {
 
+    static final int MAX_QUANTITY = 50;
+
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
 
@@ -24,6 +26,9 @@ public class OrderService {
     public OrderResponse placeOrder(OrderRequest request) {
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new NotFoundException("Nie ma produktu " + request.productId()));
+        if (request.quantity() > MAX_QUANTITY) {
+            throw new BusinessRuleException("Maksymalnie " + MAX_QUANTITY + " szt. w jednym zamówieniu");
+        }
 
         BigDecimal total = calculateTotal(product, request.quantity());
         product.setStock(product.getStock() - request.quantity());
