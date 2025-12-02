@@ -14,10 +14,13 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
+    private final PriceCalculator priceCalculator;
 
-    public OrderService(OrderRepository orderRepository, ProductRepository productRepository) {
+    public OrderService(OrderRepository orderRepository, ProductRepository productRepository,
+                        PriceCalculator priceCalculator) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
+        this.priceCalculator = priceCalculator;
     }
 
     @Transactional
@@ -25,7 +28,7 @@ public class OrderService {
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new NotFoundException("Nie ma produktu " + request.productId()));
 
-        BigDecimal total = calculateTotal(product, request.quantity());
+        BigDecimal total = priceCalculator.total(product.getPrice(), request.quantity());
         product.setStock(product.getStock() - request.quantity());
         Order order = orderRepository.save(new Order(product.getId(), request.quantity(), total));
         return OrderResponse.from(order);
@@ -51,15 +54,6 @@ public class OrderService {
             case NEW -> to == OrderStatus.PAID;
             case PAID -> false;
         };
-    }
-
-    /** Price times quantity, 5% off from 10 items. */
-    private BigDecimal calculateTotal(Product product, int quantity) {
-        BigDecimal total = product.getPrice().multiply(BigDecimal.valueOf(quantity));
-        if (quantity >= 10) {
-            total = total.multiply(new BigDecimal("0.95"));
-        }
-        return total;
     }
 
     private Order find(Long id) {
