@@ -24,6 +24,9 @@ public class OrderService {
     public OrderResponse placeOrder(OrderRequest request) {
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new NotFoundException("Nie ma produktu " + request.productId()));
+        if (request.quantity() > product.getStock()) {
+            throw new BusinessRuleException("Brak towaru: dostępne " + product.getStock() + " szt.");
+        }
 
         BigDecimal total = calculateTotal(product, request.quantity());
         product.setStock(product.getStock() - request.quantity());
