@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
@@ -36,5 +38,10 @@ public class OrderController {
     @PatchMapping("/{id}/status")
     public OrderResponse changeStatus(@PathVariable Long id, @RequestParam OrderStatus status) {
         return orderService.changeStatus(id, status);
+    }
+
+    @GetMapping("/by-product/{productId}")
+    public List<OrderResponse> byProduct(@PathVariable Long productId) {
+        return orderService.findByProduct(productId);
     }
 }

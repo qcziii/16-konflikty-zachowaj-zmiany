@@ -8,6 +8,7 @@ import pl.kurs.shop.product.Product;
 import pl.kurs.shop.product.ProductRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class OrderService {
@@ -34,6 +35,13 @@ public class OrderService {
     @Transactional(readOnly = true)
     public OrderResponse get(Long id) {
         return OrderResponse.from(find(id));
+    }
+
+    @Transactional(readOnly = true)
+    public List<OrderResponse> findByProduct(Long productId) {
+        return orderRepository.findByProductIdOrderById(productId).stream()
+                .map(OrderResponse::from)
+                .toList();
     }
 
     @Transactional
