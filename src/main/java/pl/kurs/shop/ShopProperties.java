@@ -5,6 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /** Shop settings from application.yml (prefix "shop"). */
 @ConfigurationProperties("shop")
 public record ShopProperties(
-        String currency
+        String currency,
+        int maxQuantityPerOrder
 ) {
 }
