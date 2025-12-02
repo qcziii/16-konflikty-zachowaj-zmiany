@@ -27,7 +27,7 @@ public class OrderService {
 
         BigDecimal total = calculateTotal(product, request.quantity());
         product.setStock(product.getStock() - request.quantity());
-        Order order = orderRepository.save(new Order(product.getId(), request.quantity(), total));
+        Order order = orderRepository.save(new Order(product.getId(), request.quantity(), total, request.customerEmail()));
         return OrderResponse.from(order);
     }
 

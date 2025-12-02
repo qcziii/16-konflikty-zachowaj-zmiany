@@ -46,7 +46,8 @@ public abstract class ApiTest {
 
     /** Places an order and returns its id. */
     protected long placeOrder(long productId, int quantity) throws Exception {
-        String body = postJson("/api/orders", "{\"productId\":" + productId + ",\"quantity\":" + quantity + "}")
+        String body = postJson("/api/orders", "{\"productId\":" + productId + ",\"quantity\":" + quantity
+                + ",\"customerEmail\":\"jan@example.com\"}")
                 .andReturn().getResponse().getContentAsString();
         return Long.parseLong(body.replaceAll(".*\"id\":(\\d+).*", "$1"));
     }

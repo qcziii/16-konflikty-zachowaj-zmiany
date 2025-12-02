@@ -27,13 +27,16 @@ public class Order {
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
+    private String customerEmail;
+
     protected Order() {
     }
 
-    public Order(Long productId, int quantity, BigDecimal total) {
+    public Order(Long productId, int quantity, BigDecimal total, String customerEmail) {
         this.productId = productId;
         this.quantity = quantity;
         this.total = total;
+        this.customerEmail = customerEmail;
         this.status = OrderStatus.NEW;
     }
 
@@ -59,5 +62,9 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public String getCustomerEmail() {
+        return customerEmail;
     }
 }
