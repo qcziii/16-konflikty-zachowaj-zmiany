@@ -8,6 +8,7 @@ import pl.kurs.shop.product.Product;
 import pl.kurs.shop.product.ProductRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class OrderService {
@@ -44,6 +45,13 @@ public class OrderService {
         }
         order.setStatus(newStatus);
         return OrderResponse.from(order);
+    }
+
+    @Transactional(readOnly = true)
+    public List<OrderResponse> findByStatus(OrderStatus status) {
+        return orderRepository.findByStatusOrderById(status).stream()
+                .map(OrderResponse::from)
+                .toList();
     }
 
     private boolean canChange(OrderStatus from, OrderStatus to) {
