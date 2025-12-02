@@ -31,4 +31,11 @@ public class ProductController {
                 .map(ProductResponse::from)
                 .orElseThrow(() -> new NotFoundException("Nie ma produktu " + id));
     }
+
+    @GetMapping("/available")
+    public List<ProductResponse> available() {
+        return productRepository.findByStockGreaterThanOrderByName(0).stream()
+                .map(ProductResponse::from)
+                .toList();
+    }
 }
