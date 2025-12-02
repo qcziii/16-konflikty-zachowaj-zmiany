@@ -9,7 +9,8 @@ public record ProductResponse(
         String name,
         BigDecimal price,
         int stock,
-        String priceLabel
+        String priceLabel,
+        boolean available
 ) {
 
     public static ProductResponse from(Product product) {
@@ -18,7 +19,8 @@ public record ProductResponse(
                 product.getName(),
                 product.getPrice(),
                 product.getStock(),
-                PriceFormatter.format(product.getPrice())
+                PriceFormatter.format(product.getPrice()),
+                product.getStock() > 0
         );
     }
 }
