@@ -12,7 +12,7 @@ class OrderApiTest extends ApiTest {
     @Test
     @DisplayName("Złożenie zamówienia: 201, suma = cena x ilość, status NEW, stan magazynu maleje")
     void placesOrder() throws Exception {
-        postJson("/api/orders", "{\"productId\":4,\"quantity\":3}")
+        postJson("/api/orders", "{\"productId\":4,\"quantity\":3,\"customerEmail\":\"jan@example.com\"}")
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.total").value(12.60))
                 .andExpect(jsonPath("$.status").value("NEW"));
@@ -22,7 +22,7 @@ class OrderApiTest extends ApiTest {
     @Test
     @DisplayName("Od 10 sztuk rabat 5%")
     void bulkDiscount() throws Exception {
-        postJson("/api/orders", "{\"productId\":4,\"quantity\":10}")
+        postJson("/api/orders", "{\"productId\":4,\"quantity\":10,\"customerEmail\":\"jan@example.com\"}")
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.total").value(39.90));
     }
@@ -30,8 +30,8 @@ class OrderApiTest extends ApiTest {
     @Test
     @DisplayName("Niepoprawne zamówienie (ilość 0): 400; nieistniejący produkt: 404")
     void rejectsInvalidOrder() throws Exception {
-        postJson("/api/orders", "{\"productId\":4,\"quantity\":0}").andExpect(status().isBadRequest());
-        postJson("/api/orders", "{\"productId\":999,\"quantity\":1}").andExpect(status().isNotFound());
+        postJson("/api/orders", "{\"productId\":4,\"quantity\":0,\"customerEmail\":\"jan@example.com\"}").andExpect(status().isBadRequest());
+        postJson("/api/orders", "{\"productId\":999,\"quantity\":1,\"customerEmail\":\"jan@example.com\"}").andExpect(status().isNotFound());
     }
 
     @Test

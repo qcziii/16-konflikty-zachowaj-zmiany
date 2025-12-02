@@ -7,7 +7,8 @@ public record OrderResponse(
         Long productId,
         int quantity,
         BigDecimal total,
-        OrderStatus status
+        OrderStatus status,
+        String customerEmail
 ) {
 
     public static OrderResponse from(Order order) {
@@ -16,7 +17,8 @@ public record OrderResponse(
                 order.getProductId(),
                 order.getQuantity(),
                 order.getTotal(),
-                order.getStatus()
+                order.getStatus(),
+                order.getCustomerEmail()
         );
     }
 }
