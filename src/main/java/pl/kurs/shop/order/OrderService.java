@@ -53,10 +53,12 @@ public class OrderService {
         };
     }
 
-    /** Price times quantity, 5% off from 10 items. */
+    /** Price times quantity, 5% off from 10 items, 10% off from 20 items. */
     private BigDecimal calculateTotal(Product product, int quantity) {
         BigDecimal total = product.getPrice().multiply(BigDecimal.valueOf(quantity));
-        if (quantity >= 10) {
+        if (quantity >= 20) {
+            total = total.multiply(new BigDecimal("0.90"));
+        } else if (quantity >= 10) {
             total = total.multiply(new BigDecimal("0.95"));
         }
         return total;
