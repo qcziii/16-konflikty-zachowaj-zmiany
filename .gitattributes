@@ -1,0 +1,2 @@
+# LF everywhere (sprawdz.sh must have LF to run in Git Bash on Windows)
+* text=auto eol=lf
