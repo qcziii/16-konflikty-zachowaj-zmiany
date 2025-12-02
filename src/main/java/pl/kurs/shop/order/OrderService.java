@@ -57,7 +57,8 @@ public class OrderService {
     private boolean canChange(OrderStatus from, OrderStatus to) {
         return switch (from) {
             case NEW -> to == OrderStatus.PAID;
-            case PAID -> false;
+            case PAID -> to == OrderStatus.SHIPPED;
+            case SHIPPED -> false;
         };
     }
 
