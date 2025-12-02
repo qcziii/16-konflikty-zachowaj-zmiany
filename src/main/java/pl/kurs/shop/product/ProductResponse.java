@@ -1,7 +1,5 @@
 package pl.kurs.shop.product;
 
-import pl.kurs.shop.common.PriceFormatter;
-
 import java.math.BigDecimal;
 
 public record ProductResponse(
@@ -18,7 +16,7 @@ public record ProductResponse(
                 product.getName(),
                 product.getPrice(),
                 product.getStock(),
-                PriceFormatter.format(product.getPrice())
+                PriceLabels.of(product)
         );
     }
 }
