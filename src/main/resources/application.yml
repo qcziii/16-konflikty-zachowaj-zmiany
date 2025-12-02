@@ -6,9 +6,7 @@ spring:
     hibernate:
       ddl-auto: create-drop
     defer-datasource-initialization: true
-  sql:
-    init:
-      encoding: UTF-8
 
 shop:
   currency: PLN
+  min-order-value: 10.00

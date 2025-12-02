@@ -2,6 +2,7 @@ package pl.kurs.shop.order;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.kurs.shop.ShopProperties;
 import pl.kurs.shop.common.BusinessRuleException;
 import pl.kurs.shop.common.NotFoundException;
 import pl.kurs.shop.product.Product;
@@ -14,10 +15,13 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
+    private final ShopProperties shopProperties;
 
-    public OrderService(OrderRepository orderRepository, ProductRepository productRepository) {
+    public OrderService(OrderRepository orderRepository, ProductRepository productRepository,
+                        ShopProperties shopProperties) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
+        this.shopProperties = shopProperties;
     }
 
     @Transactional
@@ -26,6 +30,9 @@ public class OrderService {
                 .orElseThrow(() -> new NotFoundException("Nie ma produktu " + request.productId()));
 
         BigDecimal total = calculateTotal(product, request.quantity());
+        if (total.compareTo(shopProperties.minOrderValue()) < 0) {
+            throw new BusinessRuleException("Minimalna wartość zamówienia to " + shopProperties.minOrderValue());
+        }
         product.setStock(product.getStock() - request.quantity());
         Order order = orderRepository.save(new Order(product.getId(), request.quantity(), total));
         return OrderResponse.from(order);
