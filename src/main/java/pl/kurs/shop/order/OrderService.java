@@ -46,10 +46,25 @@ public class OrderService {
         return OrderResponse.from(order);
     }
 
+    /** Cancels a NEW order and puts the items back in stock. */
+    @Transactional
+    public OrderResponse cancel(Long id) {
+        Order order = find(id);
+        if (order.getStatus() != OrderStatus.NEW) {
+            throw new BusinessRuleException("Można anulować tylko nowe zamówienie");
+        }
+        Product product = productRepository.findById(order.getProductId())
+                .orElseThrow(() -> new NotFoundException("Nie ma produktu " + order.getProductId()));
+        product.setStock(product.getStock() + order.getQuantity());
+        order.setStatus(OrderStatus.CANCELLED);
+        return OrderResponse.from(order);
+    }
+
     private boolean canChange(OrderStatus from, OrderStatus to) {
         return switch (from) {
             case NEW -> to == OrderStatus.PAID;
             case PAID -> false;
+            case CANCELLED -> false;
         };
     }
 

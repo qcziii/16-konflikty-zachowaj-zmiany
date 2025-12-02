@@ -37,4 +37,9 @@ public class OrderController {
     public OrderResponse changeStatus(@PathVariable Long id, @RequestParam OrderStatus status) {
         return orderService.changeStatus(id, status);
     }
+
+    @PostMapping("/{id}/cancel")
+    public OrderResponse cancel(@PathVariable Long id) {
+        return orderService.cancel(id);
+    }
 }
