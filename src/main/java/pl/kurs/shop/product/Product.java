@@ -18,14 +18,17 @@ public class Product {
 
     private int stock;
 
+    private String category;
+
     protected Product() {
     }
 
-    public Product(Long id, String name, BigDecimal price, int stock) {
+    public Product(Long id, String name, BigDecimal price, int stock, String category) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.stock = stock;
+        this.category = category;
     }
 
     public Long getId() {
@@ -46,5 +49,9 @@ public class Product {
 
     public void setStock(int stock) {
         this.stock = stock;
+    }
+
+    public String getCategory() {
+        return category;
     }
 }
