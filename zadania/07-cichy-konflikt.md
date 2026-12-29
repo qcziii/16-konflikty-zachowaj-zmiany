@@ -21,7 +21,7 @@ Projekt się kompiluje, powtórzone zamówienie działa i **ma ten sam e-mail co
 
 Git porównuje tekst, nie kod. Egzaminator zmienił rekord `OrderRequest` (nowy komponent = nowy konstruktor), a Ty w nowym pliku wołasz stary konstruktor. Żadna linia nie została zmieniona przez obie strony, więc konfliktu nie ma, ale kompilacja leży. Bezpieczny nawyk: `git merge --no-commit ...`, potem `mvn test`, dopiero potem commit.
 
-Dlaczego „ten sam e-mail”? Bo przekazanie `null` też się skompiluje (walidacja `@NotBlank` działa tylko na wejściu do kontrolera), a powtórzone zamówienie nie miałoby e-maila. Testy tego nie łapią: to część zadania, którą sprawdza prowadzący.
+Dlaczego „ten sam e-mail”? Bo przekazanie `null` też się skompiluje (walidacja `@NotBlank` działa tylko na wejściu do kontrolera), a powtórzone zamówienie nie miałoby e-maila. Testy tego nie łapią, więc sprawdź to w kodzie samodzielnie.
 </details>
 
 ## Pytania

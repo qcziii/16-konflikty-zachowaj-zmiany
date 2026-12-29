@@ -20,7 +20,7 @@ git merge origin/cw11-egzaminator
 
 ## Do zrobienia
 
-Wszystkie 5 funkcji działa. `./sprawdz.sh` na zielono. Potem pokaż prowadzącemu `git show --remerge-diff HEAD` (albo `git diff HEAD^2 HEAD`) i opowiedz, co zrobiłeś z każdym konfliktem.
+Wszystkie 5 funkcji działa. `./sprawdz.sh` na zielono. Potem przejrzyj `git show --remerge-diff HEAD` (albo `git diff HEAD^2 HEAD`) i powiedz własnymi słowami, co zrobiłeś z każdym konfliktem.
 
 <details><summary>Wskazówka (dopiero gdy utkniesz)</summary>
 
